@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k=0 and n>0 the summand vanishes. For n=0, including k=0, the binomial equals 1 and the sum equals 1.",
+      "clause": "a301311-coefficient-series",
+      "conclusion": "The resulting tsum is the coefficient series in FORMULA line 3 and determines the same A301311 terms.",
+      "definitions": "Lean uses Nat.choose (k^2+n−1) n with truncated natural subtraction, then casts the binomial value to ℝ and applies the geometric weight exactly.",
+      "dependencies": "The FORMULA clause specifies the series. Its equivalence to the NAME generating function follows by the binomial expansion of (1−x)^(-k^2). Mathlib supplies Nat.choose, HasSum and the real tsum.",
+      "hypotheses": "The denominator is the positive real number 3^(k+1). For n>0, the pinned rising_hasSum supplies convergence. The n=0 summand is a geometric sequence with ratio 2/3.",
+      "nonvacuity": "The n=0 coefficient has positive sum 1 and, for n>0, positive terms occur at k=1. The series has a genuine sum at all allowed indices.",
+      "quantifiers": "The coefficient is defined for each n≥0 and the sum includes every natural k, starting at zero.",
+      "scope_and_credit": "The coefficient and generating function are in Paul D. Hanna’s A301311. The registered rising binomial distinguishes the sequence from the falling-binomial family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index n=1 is included. Index n=0 is excluded and its coefficient equals one.",
+      "clause": "positive-index-divisibility",
+      "conclusion": "The real coefficient is exactly an integer multiple of ten, with the direction and divisor specified by the source.",
+      "definitions": "The assertion a(n)=10q uses the coefficient clause and the canonical cast from ℤ to ℝ.",
+      "dependencies": "The fixed upstream result applies rising_hasSum with m=2, so the value is 2(2·2+1)q, and takes HasSum.tsum_eq. Lean verifies definitional equality of the frozen target and the upstream claim.",
+      "hypotheses": "Positivity of n is the only index restriction imposed by the conjecture. The same series converges for each such n.",
+      "nonvacuity": "There is an infinite range of admissible indices and the first source value in that range is 10. The upstream theorem supplies actual series values and integer witnesses.",
+      "quantifiers": "For every natural n with 1 ≤ n, one integer q may depend on n.",
+      "scope_and_credit": "The statement is Paul D. Hanna’s second COMMENTS conjecture, introduced in revision 3 and preserved in revision 14. TrureTuring is credited for the later complete formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10e2f223916acbfe1e204645e6120158a2401ac41ace79258e21ba673b389de5",
+  "repository": "lean4human/L4H-20261208-205628-7BA4-HannaA301311Divisibility",
+  "reviewer_operation": "site-review-CHOXv-f4n3_hWN7AG7YmfxAtEax8ZWfTwyCeB6Ne0vs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A301311 revision 14 gives an unbounded positive-index divisibility conjecture and an exact coefficient formula. The coefficient clause preserves the full range k≥0, weights 2^k/3^(k+1), and rising binomial with top k^2+n−1. The divisibility clause preserves the full range n>0 and the existence of an integer quotient by ten. For k≥1, the binomial is the coefficient of x^n in (1−x)^(-k^2). The k=0 coefficient is the constant term of 1 and vanishes at every positive n. The two clauses cover the complete registered conjecture. Paul D. Hanna introduced it in revision 3. The later fixed TrureTuring theorem proves the entire claim with prior convergence, and the finite-expression question is a separate publication.",
+  "source_digest": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9",
+  "target_id": "proposition"
+}
