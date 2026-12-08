@@ -24,6 +24,30 @@
           "value": "该猜想断言 Hanna 的几何加权上升二项式级数的每个正下标系数都是整数，且均为十的倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "For k=0 and n>0 the binomial vanishes since n−1<n. At n=0 every binomial equals one, so the geometric series sums to one, as listed by the source. The conjecture starts at n=1.",
+        "correspondence": {
+          "conclusion": "For every such n there is an integer q whose exact real multiple 10q equals the sum. This expresses integrality and divisibility simultaneously.",
+          "correspondence": "Both languages give the same real series, ordinary binomial, weights, and index bounds. The Lean tsum is the conventional infinite sum because the same summand is summable at each index.",
+          "definitions": "For n and k natural, the summand is 2^k times the natural binomial with upper index k^2+n−1 and lower index n, divided in the reals by 3^(k+1). Natural subtraction realizes the coefficient convention at the corner k=n=0.",
+          "hypotheses": "The series index k starts at zero for every n. The divisibility assertion quantifies over exactly the positive integers, represented by natural n with 1 ≤ n.",
+          "reviewer": "site-review-CHOXv-f4n3_hWN7AG7YmfxAtEax8ZWfTwyCeB6Ne0vs",
+          "scope": "This covers the complete second COMMENTS conjecture. The first COMMENTS line asks separately for a finite expression. A301310 uses the falling binomial with upper index k^2, while A301432 uses that binomial with weights 3^k/4^(k+1) and divisor 21.",
+          "source_statement": "OEIS A301311 revision 14, second COMMENTS line: a(n) is divisible by 10 for n>0 (conjecture). Third FORMULA line defines a(n). NAME gives the generating function. OFFSET starts at zero, and AUTHOR credits Paul D. Hanna."
+        },
+        "dependencies": "The frozen target uses Mathlib natural binomials and real infinite sums. The fixed upstream rising_hasSum at m=2 provides HasSum with value 2(2·2+1)q=10q for every positive n. At n=0, geometric convergence applies with ratio 2/3.",
+        "domains": "The indices n and k are natural numbers, the quotient q is an integer, and the series and its exact value lie in the real numbers.",
+        "evidence": {
+          "audit_sha256": "5d27d0766e86de2db199fca02f14ac671d2ae514aa559b9d7377ee152bd95077",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10e2f223916acbfe1e204645e6120158a2401ac41ace79258e21ba673b389de5"
+        },
+        "nonvacuity": "The quantified range contains n=1, for which the source lists a(1)=10. Summability for n>0 follows from the actual HasSum theorem, so the target uses the value of a convergent series.",
+        "preparer": "site-publication-f056c306f25a8e84f2f1f0837a1c4e2cb578edea",
+        "reviewer": "site-review-CHOXv-f4n3_hWN7AG7YmfxAtEax8ZWfTwyCeB6Ne0vs",
+        "source_sha256": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9",
+        "target_digest": "d72fe96031b899fff1150a4d7f5e711f032491c8902286e421f4bde1b44ab0f0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f056c306f25a8e84f2f1f0837a1c4e2cb578edea",
         "sha256": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d72fe96031b899fff1150a4d7f5e711f032491c8902286e421f4bde1b44ab0f0"
     }
   }
