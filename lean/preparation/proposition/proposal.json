@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$",
+      "id": "a301311-coefficient-series",
+      "lean_fragment": "∑' k : ℕ, (2 : ℝ) ^ k * (Nat.choose (k ^ 2 + n - 1) n : ℝ) /\n    (3 : ℝ) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=10q.$$",
+      "id": "positive-index-divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∃ q : ℤ, hannaA301311 n = (10 : ℝ) * (q : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f056c306f25a8e84f2f1f0837a1c4e2cb578edea",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition requires every positive-index coefficient of A301311 to have an integer quotient by ten. The literal series specifies the coefficient even at index zero.",
+      "credit": "Paul D. Hanna added the conjecture in OEIS A301311 revision 3 on 18 March 2018. Revision 14 preserves it. The later full formal proof is TrureTuring’s HannaA301311Divisibility.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "The OEIS generating function yields a geometrically weighted rising-binomial coefficient at each index. The conjecture asks for an exact divisibility law for that infinite sum.",
+      "statement": "For every nonnegative integer $n$, define the term of OEIS A301311 by\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$\nProve that $a(n)$ is divisible by $10$ for every positive integer $n$. Equivalently,\n$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=10q.$$",
+      "title": "Hanna’s divisibility-by-10 conjecture for OEIS A301311"
+    },
+    "zh": {
+      "contribution": "登记命题要求 A301311 每个正下标项都是 10 与某个整数的乘积。级数也明确给出了零下标项。",
+      "credit": "Paul D. Hanna 于 2018 年 3 月 18 日在 OEIS A301311 第 3 版写入该猜想，第 14 版保留原句。完整形式化证明见 TrureTuring 固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 中的 HannaA301311Divisibility.result。",
+      "motivation": "OEIS 的生成函数给出几何加权的上升二项式系数级数。原猜想询问这类无穷和的精确整除性质。",
+      "statement": "对每个非负整数 $n$，定义 OEIS A301311 数列的第 $n$ 项\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$\n证明对每个正整数 $n$，$a(n)$ 都能被 $10$ 整除。等价地，\n$$\\forall n\\in\\mathbb{Z}_{>0},\\quad \\exists q\\in\\mathbb{Z},\\quad a(n)=10q.$$",
+      "title": "Hanna 的 OEIS A301311 数列被 10 整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205628-7BA4-HannaA301311Divisibility",
+  "review_scope": {
+    "boundary_cases": "For k=0 and n>0 the binomial vanishes since n−1<n. At n=0 every binomial equals one, so the geometric series sums to one, as listed by the source. The conjecture starts at n=1.",
+    "correspondence": {
+      "conclusion": "For every such n there is an integer q whose exact real multiple 10q equals the sum. This expresses integrality and divisibility simultaneously.",
+      "correspondence": "Both languages give the same real series, ordinary binomial, weights, and index bounds. The Lean tsum is the conventional infinite sum because the same summand is summable at each index.",
+      "definitions": "For n and k natural, the summand is 2^k times the natural binomial with upper index k^2+n−1 and lower index n, divided in the reals by 3^(k+1). Natural subtraction realizes the coefficient convention at the corner k=n=0.",
+      "hypotheses": "The series index k starts at zero for every n. The divisibility assertion quantifies over exactly the positive integers, represented by natural n with 1 ≤ n.",
+      "reviewer": "site-review-CHOXv-f4n3_hWN7AG7YmfxAtEax8ZWfTwyCeB6Ne0vs",
+      "scope": "This covers the complete second COMMENTS conjecture. The first COMMENTS line asks separately for a finite expression. A301310 uses the falling binomial with upper index k^2, while A301432 uses that binomial with weights 3^k/4^(k+1) and divisor 21.",
+      "source_statement": "OEIS A301311 revision 14, second COMMENTS line: a(n) is divisible by 10 for n>0 (conjecture). Third FORMULA line defines a(n). NAME gives the generating function. OFFSET starts at zero, and AUTHOR credits Paul D. Hanna."
+    },
+    "dependencies": "The frozen target uses Mathlib natural binomials and real infinite sums. The fixed upstream rising_hasSum at m=2 provides HasSum with value 2(2·2+1)q=10q for every positive n. At n=0, geometric convergence applies with ratio 2/3.",
+    "domains": "The indices n and k are natural numbers, the quotient q is an integer, and the series and its exact value lie in the real numbers.",
+    "nonvacuity": "The quantified range contains n=1, for which the source lists a(1)=10. Summability for n>0 follows from the actual HasSum theorem, so the target uses the value of a convergent series.",
+    "preparer": "site-publication-f056c306f25a8e84f2f1f0837a1c4e2cb578edea",
+    "reviewer": "site-review-CHOXv-f4n3_hWN7AG7YmfxAtEax8ZWfTwyCeB6Ne0vs",
+    "source_sha256": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9",
+    "target_digest": "d72fe96031b899fff1150a4d7f5e711f032491c8902286e421f4bde1b44ab0f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A301311, revision 14 (21 Mar 2018, 08:21:13), second COMMENTS (%C) line; third FORMULA (%F) line; AUTHOR (%A) and OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the positive-index divisibility conjecture in OEIS A301311 in 2018. The TrureTuring project subsequently proved the full assertion in D5.S3.ArithSums.HannaA301311Divisibility.result at commit 0f32282effa807a75103fd2a4049cebab2bf2f71, using rising_hasSum at m=2 and extracting the convergent sum. The fixed dossier and Blueprint attest this resolution under issue #21833.",
+    "revision": "f056c306f25a8e84f2f1f0837a1c4e2cb578edea",
+    "sha256": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9"
+  },
+  "source_digest": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9",
+  "sources": {
+    "README.md": {
+      "sha256": "62d8a8fed4f4d33d9364805955657f2bd0c23339c8a2dbf208a579da40fec9d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Data.Nat.Choose.Basic\n\n/-- The coefficient of OEIS A301311, revision 14, FORMULA line 3.\nNatural subtraction gives binomial coefficient one at n = 0, including k = 0. -/\nnoncomputable def hannaA301311 (n : ℕ) : ℝ :=\n  ∑' k : ℕ, (2 : ℝ) ^ k * (Nat.choose (k ^ 2 + n - 1) n : ℝ) /\n    (3 : ℝ) ^ (k + 1)\n\n/-- OEIS A301311, revision 14, COMMENTS line 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∃ q : ℤ, hannaA301311 n = (10 : ℝ) * (q : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d72fe96031b899fff1150a4d7f5e711f032491c8902286e421f4bde1b44ab0f0"
+  },
+  "target_id": "proposition"
+}
